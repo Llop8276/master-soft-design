@@ -4,31 +4,24 @@ import Button from "./button.astro";
 
 const projects = [
   {
-    name: "Proyecto destacado 01",
+    name: "Café Aurora",
     category: "Desarrollo web",
     description:
-      "Experiencias digitales diseñadas para ofrecer soluciones funcionales y atractivas.",
+      "Sitio web para una cafetería, diseñado para transmitir su identidad, presentar su oferta y ofrecer una experiencia digital atractiva.",
     technologies: ["Astro", "TypeScript", "CSS"],
-    image: "/images/projects/project-01.webp",
-    href: "#"
+    image: "/images/projects/cafe-aurora.webp",
+    imagePosition: "center top",
+    href: "https://cafe-aurora-msd.netlify.app/"
   },
   {
-    name: "Proyecto destacado 02",
-    category: "Diseño UI/UX",
+    name: "Florería Azahar",
+    category: "Desarrollo web",
     description:
-      "Interfaces intuitivas que conectan las necesidades de las personas con la tecnología.",
-    technologies: ["Figma", "UI Design", "UX"],
-    image: "/images/projects/project-02.webp",
-    href: "#"
-  },
-  {
-    name: "Proyecto destacado 03",
-    category: "Desarrollo de software",
-    description:
-      "Soluciones digitales creadas para resolver problemas y optimizar procesos.",
-    technologies: ["JavaScript", "Node.js", "MySQL"],
-    image: "/images/projects/project-03.webp",
-    href: "#"
+      "Experiencia digital para una florería, enfocada en destacar sus productos mediante una presentación visual elegante e intuitiva.",
+    technologies: ["Astro", "TypeScript", "CSS"],
+    image: "/images/projects/floreria-azahar.webp",
+    imagePosition: "center top",
+    href: "https://floreria-azahar-msd.netlify.app/"
   }
 ];
 ---
@@ -44,7 +37,12 @@ const projects = [
     {projects.map((project) => (
       <article class="project-card">
         <div class="project-card__image">
-          <img src={project.image} alt={`Vista previa de ${project.name}`} loading="lazy" />
+          <img
+            src={project.image}
+            alt={`Vista previa de ${project.name}`}
+            loading="lazy"
+            style={`object-position: ${project.imagePosition};`}
+          />
         </div>
 
         <div class="project-card__content">
@@ -60,7 +58,12 @@ const projects = [
             ))}
           </div>
 
-          <a href={project.href} class="project-card__link">
+          <a
+            href={project.href}
+            class="project-card__link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Conocer proyecto →
           </a>
         </div>
@@ -87,7 +90,7 @@ const projects = [
 
   .featured-projects__grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-6);
   }
 
@@ -99,20 +102,23 @@ const projects = [
   }
 
   .project-card__image {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
-    background: var(--color-border);
+    background: var(--color-background);
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .project-card__image img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain; /* Evita recortes en capturas de pantalla */
     transition: transform 0.3s ease;
   }
 
   .project-card:hover .project-card__image img {
-    transform: scale(1.04);
+    transform: scale(1.02);
   }
 
   .project-card__content {

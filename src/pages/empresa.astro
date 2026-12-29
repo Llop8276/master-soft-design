@@ -1,0 +1,519 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "../components/sectionHeading.astro";
+import HeroVisual from "../components/heroVisual.astro";
+
+const values = [
+  {
+    number: "01",
+    title: "Adaptabilidad",
+    description:
+      "Entendemos que la tecnología evoluciona constantemente. Diseñamos soluciones capaces de responder a nuevas necesidades, contextos y desafíos."
+  },
+  {
+    number: "02",
+    title: "Personas",
+    description:
+      "La tecnología debe estar al servicio de las personas. Por eso priorizamos las necesidades humanas en cada decisión de diseño y desarrollo."
+  },
+  {
+    number: "03",
+    title: "Sostenibilidad",
+    description:
+      "Buscamos construir soluciones responsables, viables y capaces de generar valor a largo plazo."
+  },
+  {
+    number: "04",
+    title: "Evolución",
+    description:
+      "Creemos en el aprendizaje continuo, la experimentación y la mejora constante como motores del crecimiento."
+  }
+];
+---
+
+<BaseLayout
+  title="Empresa | Master Soft Design"
+  description="Conoce Master Soft Design, nuestra filosofía, propósito y compromiso con el diseño y desarrollo de soluciones digitales."
+>
+
+  <!-- HERO -->
+<HeroVisual/>
+
+
+  <!-- QUIÉNES SOMOS -->
+  <section class="company-about section">
+
+    <SectionHeading
+      eyebrow="Quiénes somos"
+      title="Tecnología que conecta ideas y personas"
+      description="Somos una empresa enfocada en el diseño y desarrollo de soluciones digitales, donde la tecnología y las necesidades humanas se encuentran."
+    />
+
+    <div class="company-about__content">
+
+      <p>
+        En Master Soft Design entendemos el desarrollo digital como
+        algo más que construir productos tecnológicos.
+      </p>
+
+      <p>
+        Cada proyecto representa una oportunidad para resolver
+        problemas, facilitar experiencias y crear herramientas
+        que aporten valor a las personas.
+      </p>
+
+      <p>
+        Trabajamos desde una perspectiva que integra diseño,
+        tecnología y pensamiento estratégico para construir
+        soluciones funcionales, accesibles y preparadas para evolucionar.
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- PROPÓSITO -->
+  <section class="company-purpose section">
+
+    <div class="company-purpose__content">
+
+      <span class="section-eyebrow">
+        Nuestro propósito
+      </span>
+
+      <h2>
+        La tecnología tiene sentido cuando
+        <span>mejora la vida de las personas.</span>
+      </h2>
+
+      <p>
+        No buscamos desarrollar tecnología por el simple hecho
+        de hacerlo. Buscamos crear soluciones que respondan
+        a necesidades reales y generen experiencias significativas.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- MISIÓN Y VISIÓN -->
+  <section class="company-direction section">
+
+    <SectionHeading
+      eyebrow="Nuestra dirección"
+      title="Lo que nos mueve y hacia dónde vamos"
+      description="Nuestro presente está definido por un propósito y nuestro futuro por una visión de evolución constante."
+    />
+
+    <div class="company-direction__grid">
+
+      <article class="direction-card">
+        <span class="direction-card__number">01 / MISIÓN</span>
+
+        <h3>Nuestra misión</h3>
+
+        <p>
+          Diseñar y desarrollar soluciones digitales que conecten
+          las necesidades de las personas con las posibilidades
+          de la tecnología, mediante experiencias funcionales,
+          accesibles y significativas.
+        </p>
+      </article>
+
+      <article class="direction-card">
+        <span class="direction-card__number">02 / VISIÓN</span>
+
+        <h3>Nuestra visión</h3>
+
+        <p>
+          Consolidarnos como una empresa de referencia en diseño
+          y desarrollo digital, reconocida por crear soluciones
+          innovadoras, sostenibles y capaces de evolucionar
+          junto con las personas y su entorno.
+        </p>
+      </article>
+
+    </div>
+
+  </section>
+
+
+  <!-- VALORES -->
+  <section class="company-values section">
+
+    <SectionHeading
+      eyebrow="Nuestros valores"
+      title="Principios que definen nuestro trabajo"
+      description="Más que conceptos, son criterios que orientan nuestras decisiones y la manera en que construimos cada solución."
+    />
+
+    <div class="company-values__grid">
+
+      {
+        values.map((value) => (
+          <article class="value-card">
+
+            <span class="value-card__number">
+              {value.number}
+            </span>
+
+            <h3>{value.title}</h3>
+
+            <p>{value.description}</p>
+
+          </article>
+        ))
+      }
+
+    </div>
+
+  </section>
+
+
+  <!-- CTA -->
+  <section class="company-cta">
+
+    <div class="company-cta__content">
+
+      <span>CONSTRUYAMOS ALGO SIGNIFICATIVO</span>
+
+      <h2>
+        Las buenas ideas merecen convertirse en soluciones.
+      </h2>
+
+      <p>
+        Conoce lo que podemos construir juntos.
+      </p>
+
+      <a href="/contacto">
+        Hablemos de tu proyecto →
+      </a>
+
+    </div>
+
+  </section>
+
+</BaseLayout>
+
+
+<style>
+
+  /* HERO */
+  .company-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: var(--space-8);
+
+    width: 100%;
+    max-width: 1200px;
+    box-sizing: border-box;
+    margin-inline: auto;
+    padding: 100px var(--space-6);
+    }
+
+  .company-hero__eyebrow,
+  .section-eyebrow {
+    color: var(--color-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  .company-hero h1 {
+    max-width: 650px;
+    margin-block: var(--space-4);
+    overflow-wrap: break-word;
+    color: var(--color-text);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+  }
+
+  .company-hero h1 span {
+    color: var(--color-secondary);
+  }
+
+  .company-hero__content > p {
+    max-width: 550px;
+    color: var(--color-text);
+    opacity: 0.8;
+    line-height: 1.8;
+  }
+
+  .company-hero__button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+
+    margin-top: var(--space-6);
+    padding: var(--space-3) var(--space-6);
+
+    background: var(--color-primary);
+    color: var(--color-surface);
+    border-radius: var(--radius-md);
+
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform var(--transition-normal);
+  }
+
+  .company-hero__button:hover {
+    transform: translateY(-3px);
+  }
+
+  .company-hero__orb {
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    filter: blur(65px);
+    opacity: 0.5;
+  }
+
+  .company-hero__orb--one {
+    top: 10%;
+    left: 10%;
+    background: var(--color-secondary);
+  }
+
+  .company-hero__orb--two {
+    right: 5%;
+    bottom: 5%;
+    background: var(--color-primary);
+  }
+  .company-hero__content {
+    min-width: 0;
+    }
+    .company-hero :global(.hero-visual) {
+    width: 100%;
+    min-width: 0;
+    overflow: clip;
+    }
+
+  /* SECCIONES */
+
+  .section {
+    padding: 90px max(var(--space-6), calc((100% - 1200px) / 2));
+  }
+
+  .company-about {
+    background: var(--color-background);
+  }
+
+  .company-about__content {
+    max-width: 850px;
+    margin: var(--space-8) auto 0;
+  }
+
+  .company-about__content p {
+    color: var(--color-text);
+    line-height: 1.9;
+    margin-bottom: var(--space-4);
+  }
+
+
+  /* PROPÓSITO */
+
+  .company-purpose {
+    background: var(--color-primary);
+    color: #ffffff;
+  }
+
+  .company-purpose__content {
+    max-width: 850px;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .company-purpose h2 {
+    margin-block: var(--space-5);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.2;
+  }
+
+  .company-purpose h2 span {
+    color: #8db9e8;
+  }
+
+  .company-purpose p {
+    max-width: 700px;
+    margin-inline: auto;
+    line-height: 1.8;
+    opacity: 0.85;
+  }
+
+  .company-purpose .section-eyebrow {
+    color: #55c5c0;
+  }
+
+
+  /* MISIÓN Y VISIÓN */
+
+  .company-direction__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6);
+    margin-top: var(--space-8);
+  }
+
+  .direction-card {
+    padding: var(--space-8);
+
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  .direction-card__number {
+    color: var(--color-secondary);
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .direction-card h3 {
+    margin-block: var(--space-4);
+    color: var(--color-text);
+    font-size: var(--font-size-xl);
+  }
+
+  .direction-card p {
+    color: var(--color-text);
+    opacity: 0.8;
+    line-height: 1.8;
+  }
+
+
+  /* VALORES */
+
+  .company-values {
+    background: var(--color-background);
+  }
+
+  .company-values__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-5);
+    margin-top: var(--space-8);
+  }
+
+  .value-card {
+    padding: var(--space-6);
+
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    transition:
+      transform var(--transition-normal),
+      border-color var(--transition-normal);
+  }
+
+  .value-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-secondary);
+  }
+
+  .value-card__number {
+    color: var(--color-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+  }
+
+  .value-card h3 {
+    margin-block: var(--space-4);
+    color: var(--color-text);
+  }
+
+  .value-card p {
+    color: var(--color-text);
+    opacity: 0.8;
+    line-height: 1.8;
+  }
+
+
+  /* CTA */
+
+  .company-cta {
+    padding: 90px var(--space-6);
+    background: var(--color-primary);
+    color: #ffffff;
+    text-align: center;
+  }
+
+  .company-cta__content {
+    max-width: 750px;
+    margin-inline: auto;
+  }
+
+  .company-cta__content > span {
+    color: #55c5c0;
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  .company-cta h2 {
+    margin-block: var(--space-5);
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.2;
+  }
+
+  .company-cta p {
+    opacity: 0.85;
+    line-height: 1.8;
+  }
+
+  .company-cta a {
+    display: inline-block;
+    margin-top: var(--space-6);
+    padding: var(--space-3) var(--space-6);
+
+    background: #55c5c0;
+    color: #101820;
+    border-radius: var(--radius-md);
+
+    text-decoration: none;
+    font-weight: 700;
+    transition: transform var(--transition-normal);
+  }
+
+  .company-cta a:hover {
+    transform: translateY(-3px);
+  }
+
+
+  /* RESPONSIVE */
+
+  @media (max-width: 768px) {
+
+    .company-hero {
+      grid-template-columns: 1fr;
+      padding-block: 65px;
+    }
+
+    .company-hero__visual {
+      min-height: 250px;
+    }
+
+    .company-hero__symbol {
+      font-size: 160px;
+    }
+
+    .section {
+      padding-block: 65px;
+    }
+
+    .company-direction__grid,
+    .company-values__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .company-cta {
+      padding-block: 65px;
+    }
+  }
+
+</style>
