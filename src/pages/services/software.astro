@@ -1,0 +1,373 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SectionHeading from "../../components/sectionHeading.astro";
+import CallToAction from "../../components/callToAction.astro";
+
+const offerings = [
+  {
+    number: "01",
+    title: "Aplicaciones web y paneles internos",
+    description:
+      "Herramientas a medida para administrar operaciones, inventarios, clientes o flujos de trabajo con roles y permisos claros."
+  },
+  {
+    number: "02",
+    title: "APIs e integraciones",
+    description:
+      "Conexión entre sistemas, bases de datos, pasarelas de pago o servicios externos para evitar captura manual y duplicidad."
+  },
+  {
+    number: "03",
+    title: "Automatización de procesos",
+    description:
+      "Scripts, tareas programadas y flujos de datos que reducen errores operativos y tiempos de respuesta."
+  },
+  {
+    number: "04",
+    title: "Arquitectura modular y escalable",
+    description:
+      "Código tipado, estructura mantenible y documentación base para que el sistema crezca sin volverse frágil."
+  }
+];
+
+const processSteps = [
+  {
+    step: "01",
+    title: "Levantamiento y reglas",
+    description: "Mapeamos procesos reales, entradas/salidas, restricciones y prioridades del negocio."
+  },
+  {
+    step: "02",
+    title: "Diseño de sistema",
+    description: "Definimos modelo de datos, contratos de API, pantallas clave y criterios de seguridad."
+  },
+  {
+    step: "03",
+    title: "Construcción iterativa",
+    description: "Entregamos avances funcionales por módulos para validar pronto y ajustar a tiempo."
+  },
+  {
+    step: "04",
+    title: "Despliegue y soporte",
+    description: "Configuramos entornos, respaldos, monitoreo básico y acompañamiento posterior."
+  }
+];
+
+const useCases = [
+  {
+    title: "Sistemas de gestión a medida",
+    summary: "Cuando las hojas de cálculo o herramientas genéricas ya limitan el control diario del equipo."
+  },
+  {
+    title: "Portales y flujos conectados",
+    summary: "Unificación de formularios, bases de datos y notificaciones en una sola operación trazable."
+  }
+];
+---
+
+<BaseLayout
+  title="Desarrollo de software | Master Soft Design"
+  description="Desarrollo de software a medida, aplicaciones web, APIs y automatización en Master Soft Design."
+>
+  <!-- HERO -->
+  <section class="service-hero section">
+    <div class="service-hero__content">
+      <span class="section-eyebrow">SERVICIOS · DESARROLLO DE SOFTWARE</span>
+      <h1>
+        Software a medida <span>para problemas reales.</span>
+      </h1>
+      <p>
+        Diseñamos y construimos sistemas, aplicaciones y automatizaciones que
+        ordenan tu operación, reducen fricción y se adaptan al ritmo de tu equipo.
+      </p>
+      <div class="service-hero__actions">
+        <a href="/contacto" class="btn-primary">Platicar sobre tu sistema →</a>
+        <a href="/servicios" class="btn-secondary">Ver todos los servicios</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUÉ INCLUYE -->
+  <section class="service-offerings section">
+    <SectionHeading
+      eyebrow="ALCANCE"
+      title="Qué desarrollamos."
+      description="Soluciones técnicas pensadas para integrarse con lo que ya usas."
+    />
+
+    <div class="offerings-grid">
+      {offerings.map((item) => (
+        <article class="offering-card">
+          <span class="offering-card__number">{item.number}</span>
+          <h2>{item.title}</h2>
+          <p>{item.description}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section class="service-process section">
+    <SectionHeading
+      eyebrow="METODOLOGÍA"
+      title="Cómo lo llevamos a producción."
+      description="Avances verificables por etapas para reducir riesgos técnicos."
+    />
+
+    <div class="process-grid">
+      {processSteps.map((item) => (
+        <article class="process-card">
+          <span class="process-card__step">{item.step}</span>
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- ESCENARIOS -->
+  <section class="service-examples section">
+    <SectionHeading
+      eyebrow="ESCENARIOS"
+      title="Cuándo conviene un desarrollo a medida."
+      description="Casos habituales donde una solución propia aporta mayor retorno."
+    />
+
+    <div class="examples-grid">
+      {useCases.map((item) => (
+        <article class="example-card">
+          <h3>{item.title}</h3>
+          <p>{item.summary}</p>
+          <a href="/contacto">Evaluar alcance →</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <CallToAction />
+</BaseLayout>
+
+<style>
+  .section {
+    padding: 90px max(var(--space-6), calc((100% - 1200px) / 2));
+  }
+
+  .section-eyebrow {
+    color: var(--color-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  /* HERO */
+  .service-hero {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .service-hero__content {
+    max-width: 780px;
+  }
+
+  .service-hero h1 {
+    margin-block: var(--space-4);
+    color: var(--color-text);
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+  }
+
+  .service-hero h1 span {
+    color: var(--color-secondary);
+  }
+
+  .service-hero p {
+    max-width: 620px;
+    color: var(--color-text);
+    opacity: 0.85;
+    line-height: 1.8;
+  }
+
+  .service-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-3) var(--space-6);
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform var(--transition-normal);
+  }
+
+  .btn-primary {
+    background: #55c5c0;
+    color: #101820;
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    background: var(--color-background);
+  }
+
+  .btn-primary:hover,
+  .btn-secondary:hover {
+    transform: translateY(-2px);
+  }
+
+  /* ALCANCE */
+  .service-offerings {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    background: var(--color-background);
+  }
+
+  .offerings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .offering-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+
+  .offering-card__number {
+    color: var(--color-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+  }
+
+  .offering-card h2 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: var(--font-size-xl);
+  }
+
+  .offering-card p {
+    margin: 0;
+    color: var(--color-text);
+    opacity: 0.85;
+    line-height: 1.7;
+  }
+
+  /* PROCESO */
+  .service-process {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    background: var(--color-surface);
+    border-block: 1px solid var(--color-border);
+  }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .process-card {
+    padding: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-background);
+  }
+
+  .process-card__step {
+    color: var(--color-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+  }
+
+  .process-card h3 {
+    margin: var(--space-3) 0 var(--space-2);
+    color: var(--color-text);
+  }
+
+  .process-card p {
+    margin: 0;
+    color: var(--color-text);
+    opacity: 0.85;
+    line-height: 1.6;
+  }
+
+  /* ESCENARIOS */
+  .service-examples {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    background: var(--color-background);
+  }
+
+  .examples-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .example-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+
+  .example-card h3 {
+    margin: 0;
+    color: var(--color-text);
+  }
+
+  .example-card p {
+    margin: 0;
+    color: var(--color-text);
+    opacity: 0.85;
+    line-height: 1.7;
+  }
+
+  .example-card a {
+    margin-top: auto;
+    color: var(--color-secondary);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .example-card a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 960px) {
+    .process-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 768px) {
+    .section {
+      padding-block: 65px;
+    }
+
+    .offerings-grid,
+    .process-grid,
+    .examples-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

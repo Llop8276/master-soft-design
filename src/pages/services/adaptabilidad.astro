@@ -1,0 +1,481 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SectionHeading from "../../components/sectionHeading.astro";
+import CallToAction from "../../components/callToAction.astro";
+
+const offerings = [
+  {
+    number: "01",
+    title: "Diseño adaptable y responsivo",
+    description:
+      "Creamos experiencias que se ajustan a diferentes dispositivos, resoluciones y contextos de uso, manteniendo su funcionalidad y coherencia."
+  },
+  {
+    number: "02",
+    title: "Arquitectura flexible y escalable",
+    description:
+      "Diseñamos estructuras que permiten incorporar nuevas funcionalidades, ampliar capacidades y responder al crecimiento de cada proyecto."
+  },
+  {
+    number: "03",
+    title: "Evolución de soluciones digitales",
+    description:
+      "Preparamos los productos para incorporar mejoras, nuevas tecnologías y cambios en las necesidades de las personas sin reconstruir todo desde cero."
+  },
+  {
+    number: "04",
+    title: "Optimización y mejora continua",
+    description:
+      "Identificamos oportunidades para mejorar el rendimiento, la experiencia de usuario, la accesibilidad y la eficiencia de las soluciones existentes."
+  }
+];
+
+const processSteps = [
+  {
+    step: "01",
+    title: "Comprender el contexto",
+    description:
+      "Analizamos las necesidades actuales, los objetivos del proyecto y los posibles cambios que podrían surgir en el futuro."
+  },
+  {
+    step: "02",
+    title: "Diseñar para evolucionar",
+    description:
+      "Definimos una estructura flexible, tecnologías apropiadas y decisiones de diseño que faciliten futuras modificaciones."
+  },
+  {
+    step: "03",
+    title: "Construir con flexibilidad",
+    description:
+      "Desarrollamos soluciones modulares, adaptables y preparadas para incorporar nuevas funcionalidades."
+  },
+  {
+    step: "04",
+    title: "Evaluar y mejorar",
+    description:
+      "Revisamos el comportamiento de la solución y detectamos oportunidades para mantenerla funcional, relevante y eficiente."
+  }
+];
+
+const useCases = [
+  {
+    title: "Negocios en crecimiento",
+    summary:
+      "Cuando una empresa necesita una solución digital que pueda acompañar su crecimiento sin quedarse limitada por su estructura inicial."
+  },
+  {
+    title: "Productos digitales existentes",
+    summary:
+      "Cuando una página, aplicación o sistema necesita modernizarse, incorporar funcionalidades o responder a nuevas necesidades."
+  },
+  {
+    title: "Proyectos con visión a largo plazo",
+    summary:
+      "Cuando buscas construir una solución sostenible que pueda mantenerse y evolucionar conforme cambien las tecnologías y los usuarios."
+  }
+];
+---
+
+<BaseLayout
+  title="Adaptabilidad y longevidad | Master Soft Design"
+  description="Diseñamos soluciones digitales adaptables, escalables y preparadas para evolucionar junto a las personas y los negocios."
+>
+  <!-- HERO -->
+  <section class="service-hero section">
+    <div class="service-hero__content">
+      <span class="section-eyebrow">SERVICIOS · ADAPTABILIDAD Y LONGEVIDAD</span>
+
+      <h1>
+        Tecnología preparada <span>para evolucionar.</span>
+      </h1>
+
+      <p>
+        Diseñamos soluciones digitales capaces de adaptarse a nuevas
+        necesidades, acompañar el crecimiento de los negocios y mantenerse
+        relevantes a través del tiempo.
+      </p>
+
+      <div class="service-hero__actions">
+        <a href="/contacto" class="btn-primary">
+          Construyamos algo que evolucione →
+        </a>
+
+        <a href="/servicios" class="btn-secondary">
+          Ver todos los servicios
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUÉ INCLUYE -->
+  <section class="service-offerings section">
+    <SectionHeading
+      eyebrow="QUÉ HACEMOS"
+      title="Diseñamos pensando más allá del presente."
+      description="Integramos flexibilidad, escalabilidad y evolución desde las primeras decisiones de cada proyecto."
+    />
+
+    <div class="offerings-grid">
+      {offerings.map((item) => (
+        <article class="offering-card">
+          <span class="offering-card__number">{item.number}</span>
+          <h2>{item.title}</h2>
+          <p>{item.description}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- FILOSOFÍA -->
+  <section class="service-philosophy section">
+    <div class="philosophy-content">
+      <span class="section-eyebrow">NUESTRA FILOSOFÍA</span>
+
+      <h2>
+        Una solución digital no debería quedarse atrás.
+      </h2>
+
+      <p>
+        La tecnología cambia, las necesidades evolucionan y las personas
+        encuentran nuevas formas de interactuar con el mundo digital.
+      </p>
+
+      <p>
+        Por eso, creemos que una buena solución no solamente debe resolver
+        un problema actual. También debe tener la capacidad de transformarse
+        cuando las circunstancias lo requieran.
+      </p>
+
+      <p>
+        La longevidad no significa permanecer igual para siempre, sino
+        evolucionar sin perder aquello que hace valiosa a una solución.
+      </p>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section class="service-process section">
+    <SectionHeading
+      eyebrow="METODOLOGÍA"
+      title="Cómo construimos soluciones preparadas para evolucionar."
+      description="Integramos la adaptabilidad desde la planeación hasta la mejora continua."
+    />
+
+    <div class="process-grid">
+      {processSteps.map((item) => (
+        <article class="process-card">
+          <span class="process-card__step">{item.step}</span>
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- ESCENARIOS -->
+  <section class="service-examples section">
+    <SectionHeading
+      eyebrow="ESCENARIOS"
+      title="Preparados para diferentes etapas."
+      description="La adaptabilidad aporta valor tanto a proyectos que comienzan como a soluciones que necesitan evolucionar."
+    />
+
+    <div class="examples-grid">
+      {useCases.map((item) => (
+        <article class="example-card">
+          <h3>{item.title}</h3>
+          <p>{item.summary}</p>
+          <a href="/contacto">Hablemos de tu proyecto →</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <CallToAction />
+</BaseLayout>
+
+<style>
+  .section {
+    padding: 90px max(var(--space-6), calc((100% - 1200px) / 2));
+  }
+
+  .section-eyebrow {
+    color: var(--color-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  /* HERO */
+  .service-hero {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .service-hero__content {
+    max-width: 780px;
+  }
+
+  .service-hero h1 {
+    margin-block: var(--space-4);
+    color: var(--color-text);
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+  }
+
+  .service-hero h1 span {
+    color: var(--color-secondary);
+  }
+
+  .service-hero p {
+    max-width: 620px;
+    color: var(--color-text);
+    opacity: 0.85;
+    line-height: 1.8;
+  }
+
+  .service-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-3) var(--space-6);
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+      transform var(--transition-normal),
+      background var(--transition-normal);
+  }
+
+  .btn-primary {
+    background: #55c5c0;
+    color: #101820;
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    background: var(--color-background);
+  }
+
+  .btn-primary:hover,
+  .btn-secondary:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-primary:focus-visible,
+  .btn-secondary:focus-visible,
+  .example-card a:focus-visible {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 4px;
+  }
+
+  /* QUÉ HACEMOS */
+  .service-offerings {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    background: var(--color-background);
+  }
+
+  .offerings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .offering-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    transition:
+      transform var(--transition-normal),
+      border-color var(--transition-normal);
+  }
+
+  .offering-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-secondary);
+  }
+
+  .offering-card__number {
+    color: var(--color-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+  }
+
+  .offering-card h2 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: var(--font-size-xl);
+  }
+
+  .offering-card p {
+    margin: 0;
+    color: var(--color-text);
+    opacity: 0.85;
+    line-height: 1.7;
+  }
+
+  /* FILOSOFÍA */
+  .service-philosophy {
+    background: var(--color-surface);
+    border-block: 1px solid var(--color-border);
+  }
+
+  .philosophy-content {
+    max-width: 850px;
+    margin-inline: auto;
+  }
+
+  .philosophy-content h2 {
+    margin-block: var(--space-4);
+    color: var(--color-text);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+
+  .philosophy-content p {
+    color: var(--color-text);
+    opacity: 0.85;
+    font-size: var(--font-size-lg);
+    line-height: 1.8;
+  }
+
+  /* PROCESO */
+  .service-process {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    background: var(--color-background);
+  }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .process-card {
+    padding: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+
+  .process-card__step {
+    color: var(--color-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+  }
+
+  .process-card h3 {
+    margin: var(--space-3) 0 var(--space-2);
+    color: var(--color-text);
+  }
+
+  .process-card p {
+    margin: 0;
+    color: var(--color-text);
+    opacity: 0.85;
+    line-height: 1.6;
+  }
+
+  /* ESCENARIOS */
+  .service-examples {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .examples-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .example-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-background);
+  }
+
+  .example-card h3 {
+    margin: 0;
+    color: var(--color-text);
+  }
+
+  .example-card p {
+    margin: 0;
+    color: var(--color-text);
+    opacity: 0.85;
+    line-height: 1.7;
+  }
+
+  .example-card a {
+    margin-top: auto;
+    padding-top: var(--space-3);
+    color: var(--color-secondary);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .example-card a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 960px) {
+    .process-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .examples-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 768px) {
+    .section {
+      padding-block: 65px;
+    }
+
+    .offerings-grid,
+    .process-grid,
+    .examples-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .service-hero__actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .service-hero__actions a {
+      width: 100%;
+      box-sizing: border-box;
+    }
+  }
+</style>

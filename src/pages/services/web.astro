@@ -1,0 +1,377 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SectionHeading from "../../components/sectionHeading.astro";
+import CallToAction from "../../components/callToAction.astro";
+
+const offerings = [
+  {
+    number: "01",
+    title: "Landing pages y sitios de marca",
+    description:
+      "Páginas enfocadas en claridad, identidad visual y conversión para presentar servicios, lanzamientos o negocios locales."
+  },
+  {
+    number: "02",
+    title: "Sitios corporativos y portafolios",
+    description:
+      "Arquitectura limpia con secciones modulares para mostrar trayectoria, casos de éxito y canales de contacto."
+  },
+  {
+    number: "03",
+    title: "Rendimiento y SEO técnico",
+    description:
+      "Carga rápida, metadatos bien estructurados, imágenes optimizadas y buenas prácticas de accesibilidad desde el inicio."
+  },
+  {
+    number: "04",
+    title: "Mantenimiento y evolución",
+    description:
+      "Actualizaciones de contenido, ajustes de interfaz y escalabilidad para crecer sin rehacer todo el sitio."
+  }
+];
+
+const processSteps = [
+  {
+    step: "01",
+    title: "Alcance y estructura",
+    description: "Definimos objetivo, páginas clave, mensajes y flujo de navegación."
+  },
+  {
+    step: "02",
+    title: "Diseño y prototipo",
+    description: "Establecemos tipografía, paleta, componentes y adaptación móvil."
+  },
+  {
+    step: "03",
+    title: "Desarrollo y QA",
+    description: "Construimos con código limpio, probamos en distintos tamaños y pulimos detalles."
+  },
+  {
+    step: "04",
+    title: "Despliegue y entrega",
+    description: "Publicamos en producción, verificamos dominios/SSL y dejamos todo listo para operar."
+  }
+];
+
+const relatedProjects = [
+  {
+    name: "Café Aurora",
+    summary: "Sitio web editorial para cafetería de especialidad con enfoque en identidad y menú.",
+    href: "https://cafe-aurora-msd.netlify.app/"
+  },
+  {
+    name: "Florería Azahar",
+    summary: "Experiencia digital para estudio floral con jerarquía visual limpia y llamados a la acción.",
+    href: "https://floreria-azahar-msd.netlify.app/"
+  }
+];
+---
+
+<BaseLayout
+  title="Desarrollo web | Master Soft Design"
+  description="Diseño y desarrollo de sitios web rápidos, adaptables y orientados a resultados en Master Soft Design."
+>
+  <!-- HERO -->
+  <section class="service-hero section">
+    <div class="service-hero__content">
+      <span class="section-eyebrow">SERVICIOS · DESARROLLO WEB</span>
+      <h1>
+        Sitios web <span>rápidos, claros y adaptables.</span>
+      </h1>
+      <p>
+        Creamos experiencias web pensadas para comunicar tu propuesta con precisión,
+        responder bien en cualquier dispositivo y mantenerse ligeras con el tiempo.
+      </p>
+      <div class="service-hero__actions">
+        <a href="/contacto" class="btn-primary">Solicitar cotización →</a>
+        <a href="/proyectos" class="btn-secondary">Ver proyectos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUÉ INCLUYE -->
+  <section class="service-offerings section">
+    <SectionHeading
+      eyebrow="ALCANCE"
+      title="Qué construimos en web."
+      description="Soluciones a medida según la etapa y el objetivo de tu marca."
+    />
+
+    <div class="offerings-grid">
+      {offerings.map((item) => (
+        <article class="offering-card">
+          <span class="offering-card__number">{item.number}</span>
+          <h2>{item.title}</h2>
+          <p>{item.description}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section class="service-process section">
+    <SectionHeading
+      eyebrow="METODOLOGÍA"
+      title="De la idea a producción."
+      description="Un flujo directo para evitar retrabajos y mantener visibilidad en cada entrega."
+    />
+
+    <div class="process-grid">
+      {processSteps.map((item) => (
+        <article class="process-card">
+          <span class="process-card__step">{item.step}</span>
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- EJEMPLOS -->
+  <section class="service-examples section">
+    <SectionHeading
+      eyebrow="REFERENCIAS"
+      title="Proyectos web recientes."
+      description="Ejemplos de estructura, tipografía y enfoque visual."
+    />
+
+    <div class="examples-grid">
+      {relatedProjects.map((project) => (
+        <article class="example-card">
+          <h3>{project.name}</h3>
+          <p>{project.summary}</p>
+          <a href={project.href} target="_blank" rel="noopener noreferrer">
+            Visitar sitio →
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <CallToAction />
+</BaseLayout>
+
+<style>
+  .section {
+    padding: 90px max(var(--space-6), calc((100% - 1200px) / 2));
+  }
+
+  .section-eyebrow {
+    color: var(--color-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  /* HERO */
+  .service-hero {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .service-hero__content {
+    max-width: 780px;
+  }
+
+  .service-hero h1 {
+    margin-block: var(--space-4);
+    color: var(--color-text);
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+  }
+
+  .service-hero h1 span {
+    color: var(--color-secondary);
+  }
+
+  .service-hero p {
+    max-width: 620px;
+    color: var(--color-text);
+    opacity: 0.85;
+    line-height: 1.8;
+  }
+
+  .service-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-3) var(--space-6);
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform var(--transition-normal);
+  }
+
+  .btn-primary {
+    background: #55c5c0;
+    color: #101820;
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    background: var(--color-background);
+  }
+
+  .btn-primary:hover,
+  .btn-secondary:hover {
+    transform: translateY(-2px);
+  }
+
+  /* ALCANCE */
+  .service-offerings {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    background: var(--color-background);
+  }
+
+  .offerings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .offering-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+
+  .offering-card__number {
+    color: var(--color-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+  }
+
+  .offering-card h2 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: var(--font-size-xl);
+  }
+
+  .offering-card p {
+    margin: 0;
+    color: var(--color-text);
+    opacity: 0.85;
+    line-height: 1.7;
+  }
+
+  /* PROCESO */
+  .service-process {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    background: var(--color-surface);
+    border-block: 1px solid var(--color-border);
+  }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .process-card {
+    padding: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-background);
+  }
+
+  .process-card__step {
+    color: var(--color-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+  }
+
+  .process-card h3 {
+    margin: var(--space-3) 0 var(--space-2);
+    color: var(--color-text);
+  }
+
+  .process-card p {
+    margin: 0;
+    color: var(--color-text);
+    opacity: 0.85;
+    line-height: 1.6;
+  }
+
+  /* EJEMPLOS */
+  .service-examples {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    background: var(--color-background);
+  }
+
+  .examples-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .example-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+
+  .example-card h3 {
+    margin: 0;
+    color: var(--color-text);
+  }
+
+  .example-card p {
+    margin: 0;
+    color: var(--color-text);
+    opacity: 0.85;
+    line-height: 1.7;
+  }
+
+  .example-card a {
+    margin-top: auto;
+    color: var(--color-secondary);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .example-card a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 960px) {
+    .process-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 768px) {
+    .section {
+      padding-block: 65px;
+    }
+
+    .offerings-grid,
+    .process-grid,
+    .examples-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

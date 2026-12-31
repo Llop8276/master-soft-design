@@ -1,0 +1,285 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "../components/sectionHeading.astro";
+import CallToAction from "../components/callToAction.astro";
+
+const services = [
+  {
+    number: "01",
+    id: "web",
+    title: "Desarrollo web",
+    tagline: "Sitios rápidos, claros y adaptables.",
+    description:
+      "Diseñamos y desarrollamos experiencias web que comunican el valor de tu marca y funcionan con fluidez en cualquier dispositivo.",
+    deliverables: [
+      "Sitios corporativos y landing pages",
+      "Optimización de velocidad y SEO técnico",
+      "Diseño responsivo y accesible",
+      "Integración con formularios y analítica"
+    ],
+    href: "/services/web"
+  },
+  {
+    number: "02",
+    id: "software",
+    title: "Desarrollo de software",
+    tagline: "Soluciones a medida para problemas reales.",
+    description:
+      "Construimos aplicaciones y herramientas digitales pensadas para automatizar procesos, organizar información y escalar con tu operación.",
+    deliverables: [
+      "Aplicaciones web y paneles de gestión",
+      "APIs e integración de servicios",
+      "Arquitectura modular y mantenible",
+      "Soporte para evolución futura"
+    ],
+    href: "/services/software"
+  },
+  {
+    number: "03",
+    id: "ui-ux",
+    title: "Diseño UI/UX",
+    tagline: "Interfaces intuitivas centradas en las personas.",
+    description:
+      "Estructuramos flujos claros y sistemas visuales coherentes para que cada interacción sea sencilla, útil y agradable.",
+    deliverables: [
+      "Arquitectura de información y wireframes",
+      "Prototipos interactivos",
+      "Sistemas de diseño y componentes",
+      "Mejoras de usabilidad y jerarquía visual"
+    ],
+    href: "/services/ui-ux"
+  },
+  {
+    number: "04",
+    id: "adaptabilidad",
+    title: "Adaptabilidad y longevidad",
+    tagline: "Tecnología preparada para evolucionar.",
+    description:
+      "Acompañamos proyectos existentes para optimizar su rendimiento, mantenerlos actualizados y prepararlos para nuevas necesidades.",
+    deliverables: [
+      "Refactorización y mejora de rendimiento",
+      "Actualización de interfaces y accesibilidad",
+      "Mantenimiento evolutivo",
+      "Escalabilidad técnica y documental"
+    ],
+    href: "/services/adaptabilidad"
+  }
+];
+---
+
+<BaseLayout
+  title="Servicios | Master Soft Design"
+  description="Conoce nuestros servicios de desarrollo web, desarrollo de software, diseño UI/UX y adaptabilidad digital."
+>
+  <!-- HERO -->
+  <section class="services-hero section">
+    <div class="services-hero__content">
+      <span class="section-eyebrow">SERVICIOS</span>
+      <h1>
+        Soluciones digitales <span>pensadas para durar.</span>
+      </h1>
+      <p>
+        Combinamos diseño estratégico, ingeniería y criterio técnico para crear
+        productos web y de software que responden a las necesidades de hoy y
+        pueden crecer mañana.
+      </p>
+      <a href="/contacto" class="services-hero__button">
+        Hablemos de tu proyecto →
+      </a>
+    </div>
+  </section>
+
+  <!-- LISTADO DETALLADO -->
+  <section class="services-list section">
+    <SectionHeading
+      eyebrow="QUÉ OFRECEMOS"
+      title="Especialidades que se complementan."
+      description="Cada servicio puede contratarse de forma individual o integrarse en una solución completa."
+    />
+
+    <div class="services-list__grid">
+      {services.map((service) => (
+        <article class="service-card" id={service.id}>
+          <div class="service-card__header">
+            <span class="service-card__number">{service.number}</span>
+            <h2>{service.title}</h2>
+            <p class="service-card__tagline">{service.tagline}</p>
+          </div>
+
+          <p class="service-card__description">{service.description}</p>
+
+          <ul class="service-card__list">
+            {service.deliverables.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+
+          <a class="service-card__link" href={service.href}>
+            Conoce más →
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <CallToAction />
+</BaseLayout>
+
+<style>
+  .section {
+    padding: 90px max(var(--space-6), calc((100% - 1200px) / 2));
+  }
+
+  .section-eyebrow {
+    color: var(--color-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  /* HERO */
+  .services-hero {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .services-hero__content {
+    max-width: 780px;
+  }
+
+  .services-hero h1 {
+    margin-block: var(--space-4);
+    color: var(--color-text);
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+  }
+
+  .services-hero h1 span {
+    color: var(--color-secondary);
+  }
+
+  .services-hero p {
+    max-width: 620px;
+    color: var(--color-text);
+    opacity: 0.85;
+    line-height: 1.8;
+  }
+
+  .services-hero__button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-6);
+    padding: var(--space-3) var(--space-6);
+    border-radius: var(--radius-md);
+    background: #55c5c0;
+    color: #101820;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform var(--transition-normal);
+  }
+
+  .services-hero__button:hover {
+    transform: translateY(-3px);
+  }
+
+  /* LISTADO */
+  .services-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    background: var(--color-background);
+  }
+
+  .services-list__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .service-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding: var(--space-8);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    transition:
+      border-color var(--transition-normal),
+      transform var(--transition-normal);
+  }
+
+  .service-card:hover {
+    border-color: var(--color-secondary);
+    transform: translateY(-3px);
+  }
+
+  .service-card__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .service-card__number {
+    color: var(--color-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .service-card h2 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: var(--font-size-2xl);
+  }
+
+  .service-card__tagline {
+    margin: 0;
+    color: var(--color-secondary);
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .service-card__description {
+    margin: 0;
+    color: var(--color-text);
+    opacity: 0.85;
+    line-height: 1.7;
+  }
+
+  .service-card__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: 0;
+    padding-left: 1.2rem;
+    color: var(--color-text);
+    opacity: 0.85;
+    line-height: 1.6;
+  }
+
+  .service-card__link {
+    align-self: flex-start;
+    margin-top: auto;
+    color: var(--color-secondary);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .service-card__link:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 768px) {
+    .section {
+      padding-block: 65px;
+    }
+
+    .services-list__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

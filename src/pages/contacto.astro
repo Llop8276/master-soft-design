@@ -1,0 +1,387 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "../components/sectionHeading.astro";
+
+const contactChannels = [
+  {
+    label: "WhatsApp",
+    value: "+52 221 572 7972",
+    description: "Respuesta rápida para consultas y cotizaciones.",
+    href: "https://wa.me/5212215727972",
+    action: "Enviar mensaje →",
+    external: true
+  },
+  {
+    label: "Correo electrónico",
+    value: "contacto@mastersoftdesign.com",
+    description: "Cuéntanos los detalles o envíanos documentación de tu proyecto.",
+    href: "mailto:contacto@mastersoftdesign.com",
+    action: "Escribir correo →",
+    external: false
+  },
+  {
+    label: "Instagram",
+    value: "@master_soft.design",
+    description: "Síguenos para ver novedades y trabajo reciente.",
+    href: "https://www.instagram.com/master_soft.design/",
+    action: "Ir a Instagram →",
+    external: true
+  },
+  {
+    label: "Facebook",
+    value: "Master Soft Design",
+    description: "También puedes escribirnos directamente por Messenger.",
+    href: "https://www.facebook.com/share/1Q22afbcvy/",
+    action: "Ir a Facebook →",
+    external: true
+  }
+];
+---
+
+<BaseLayout
+  title="Contacto | Master Soft Design"
+  description="Ponte en contacto con Master Soft Design para iniciar tu próximo proyecto web o de software."
+>
+  <!-- HERO -->
+  <section class="contact-hero section">
+    <div class="contact-hero__content">
+      <span class="section-eyebrow">CONTACTO</span>
+      <h1>
+        Hablemos de <span>tu proyecto.</span>
+      </h1>
+      <p>
+        Si tienes una idea, necesitas renovar tu sitio web o buscas una solución
+        de software a medida, escríbenos y lo revisamos juntos.
+      </p>
+    </div>
+  </section>
+
+  <!-- CANALES Y FORMULARIO -->
+  <section class="contact-main section">
+    <div class="contact-main__grid">
+      <!-- CANALES DIRECTOS -->
+      <div class="contact-channels">
+        <SectionHeading
+          eyebrow="CANALES DIRECTOS"
+          title="Elige cómo prefieres escribirnos."
+          description="Estamos disponibles a través de cualquiera de estos medios."
+        />
+
+        <div class="contact-channels__grid">
+          {contactChannels.map((channel) => (
+            <article class="channel-card">
+              <span class="channel-card__label">{channel.label}</span>
+              <h2>{channel.value}</h2>
+              <p>{channel.description}</p>
+              <a
+                href={channel.href}
+                target={channel.external ? "_blank" : undefined}
+                rel={channel.external ? "noopener noreferrer" : undefined}
+              >
+                {channel.action}
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <!-- FORMULARIO -->
+      <div class="contact-form-wrapper">
+        <h2>Cuéntanos qué necesitas</h2>
+        <p>
+          Al enviar el formulario se abrirá tu correo con el mensaje listo para
+          mandarlo a <strong>contacto@mastersoftdesign.com</strong>.
+        </p>
+
+        <form class="contact-form" id="contact-form">
+          <div class="form-group">
+            <label for="name">Nombre</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Tu nombre"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Correo electrónico</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="tu@correo.com"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="service">Servicio de interés</label>
+            <select id="service" name="service">
+              <option value="Desarrollo web">Desarrollo web</option>
+              <option value="Desarrollo de software">Desarrollo de software</option>
+              <option value="Diseño UI/UX">Diseño UI/UX</option>
+              <option value="Adaptabilidad y longevidad">Adaptabilidad y longevidad</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Mensaje</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              placeholder="Cuéntanos brevemente sobre tu proyecto o idea..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="contact-form__submit">
+            Enviar mensaje →
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById("contact-form") as HTMLFormElement | null;
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const data = new FormData(form);
+    const name = String(data.get("name") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim();
+    const service = String(data.get("service") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
+
+    const subject = encodeURIComponent(`Nuevo proyecto: ${service} - ${name}`);
+    const body = encodeURIComponent(
+      `Nombre: ${name}\nCorreo: ${email}\nServicio: ${service}\n\nMensaje:\n${message}`
+    );
+
+    window.location.href = `mailto:contacto@mastersoftdesign.com?subject=${subject}&body=${body}`;
+  });
+</script>
+
+<style>
+  .section {
+    padding: 90px max(var(--space-6), calc((100% - 1200px) / 2));
+  }
+
+  .section-eyebrow {
+    color: var(--color-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  /* HERO */
+  .contact-hero {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .contact-hero__content {
+    max-width: 760px;
+  }
+
+  .contact-hero h1 {
+    margin-block: var(--space-4);
+    color: var(--color-text);
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+  }
+
+  .contact-hero h1 span {
+    color: var(--color-secondary);
+  }
+
+  .contact-hero p {
+    max-width: 600px;
+    color: var(--color-text);
+    opacity: 0.85;
+    line-height: 1.8;
+  }
+
+  /* MAIN */
+  .contact-main {
+    background: var(--color-background);
+  }
+
+  .contact-main__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .contact-channels {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .contact-channels__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .channel-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    transition:
+      border-color var(--transition-normal),
+      transform var(--transition-normal);
+  }
+
+  .channel-card:hover {
+    border-color: var(--color-secondary);
+    transform: translateY(-3px);
+  }
+
+  .channel-card__label {
+    color: var(--color-secondary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .channel-card h2 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 1.05rem;
+    word-break: break-word;
+  }
+
+  .channel-card p {
+    margin: 0;
+    color: var(--color-text);
+    opacity: 0.8;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .channel-card a {
+    align-self: flex-start;
+    margin-top: auto;
+    padding-top: var(--space-2);
+    color: var(--color-secondary);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .channel-card a:hover {
+    text-decoration: underline;
+  }
+
+  /* FORMULARIO */
+  .contact-form-wrapper {
+    padding: var(--space-8);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+
+  .contact-form-wrapper h2 {
+    margin: 0 0 var(--space-2);
+    color: var(--color-text);
+    font-size: var(--font-size-2xl);
+  }
+
+  .contact-form-wrapper > p {
+    margin: 0 0 var(--space-6);
+    color: var(--color-text);
+    opacity: 0.8;
+    line-height: 1.6;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .form-group label {
+    color: var(--color-text);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 1rem;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 1px;
+  }
+
+  .contact-form__submit {
+    align-self: flex-start;
+    padding: var(--space-3) var(--space-6);
+    border: none;
+    border-radius: var(--radius-md);
+    background: #55c5c0;
+    color: #101820;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform var(--transition-normal);
+  }
+
+  .contact-form__submit:hover {
+    transform: translateY(-2px);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .contact-main__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .section {
+      padding-block: 65px;
+    }
+
+    .contact-channels__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .contact-form-wrapper {
+      padding: var(--space-6);
+    }
+  }
+</style>

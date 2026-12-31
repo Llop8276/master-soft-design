@@ -1,0 +1,373 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SectionHeading from "../../components/sectionHeading.astro";
+import CallToAction from "../../components/callToAction.astro";
+
+const offerings = [
+  {
+    number: "01",
+    title: "Arquitectura de información y wireframes",
+    description:
+      "Organizamos contenidos, menús y flujos de navegación antes de pasar al diseño visual para evitar confusión y clics innecesarios."
+  },
+  {
+    number: "02",
+    title: "Prototipos interactivos",
+    description:
+      "Creamos vistas navegables para validar cómo se siente y responde el producto antes de invertir tiempo en desarrollo."
+  },
+  {
+    number: "03",
+    title: "Sistemas de diseño y componentes",
+    description:
+      "Definimos tipografías, colores, espaciados y componentes reutilizables para mantener coherencia visual en todo el sitio o aplicación."
+  },
+  {
+    number: "04",
+    title: "Auditoría de usabilidad y accesibilidad",
+    description:
+      "Detectamos problemas de contraste, jerarquía o adaptación móvil en interfaces existentes y proponemos mejoras concretas."
+  }
+];
+
+const processSteps = [
+  {
+    step: "01",
+    title: "Contexto y usuarios",
+    description: "Entendemos quién usará el producto, qué tarea necesita resolver y qué obstáculos enfrenta hoy."
+  },
+  {
+    step: "02",
+    title: "Estructura y flujos",
+    description: "Trazamos recorridos simples y bocetos claros para priorizar lo importante en cada pantalla."
+  },
+  {
+    step: "03",
+    title: "Diseño visual y sistema",
+    description: "Aplicamos identidad de marca, jerarquía tipográfica, estados interactivos y diseño responsivo."
+  },
+  {
+    step: "04",
+    title: "Validación y entrega",
+    description: "Revisamos detalles con tu equipo y entregamos todo listo y documentado para pasar a código."
+  }
+];
+
+const useCases = [
+  {
+    title: "Productos nuevos desde cero",
+    summary: "Cuando quieres validar la idea y arrancar el desarrollo con pantallas claras y sin improvisación."
+  },
+  {
+    title: "Rediseño de interfaces existentes",
+    summary: "Cuando tu sitio o sistema ya funciona pero se siente confuso, desordenado o difícil de usar en móvil."
+  }
+];
+---
+
+<BaseLayout
+  title="Diseño UI/UX | Master Soft Design"
+  description="Diseño de interfaces intuitivas, prototipos interactivos y sistemas de diseño centrados en las personas en Master Soft Design."
+>
+  <!-- HERO -->
+  <section class="service-hero section">
+    <div class="service-hero__content">
+      <span class="section-eyebrow">SERVICIOS · DISEÑO UI/UX</span>
+      <h1>
+        Interfaces claras <span>centradas en las personas.</span>
+      </h1>
+      <p>
+        Diseñamos experiencias digitales fáciles de recorrer, coherentes en lo
+        visual y pensadas para que cada usuario entienda qué hacer sin esfuerzo.
+      </p>
+      <div class="service-hero__actions">
+        <a href="/contacto" class="btn-primary">Platicar sobre tu diseño →</a>
+        <a href="/servicios" class="btn-secondary">Ver todos los servicios</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUÉ INCLUYE -->
+  <section class="service-offerings section">
+    <SectionHeading
+      eyebrow="ALCANCE"
+      title="Qué diseñamos."
+      description="Desde la estructura inicial hasta el sistema visual listo para desarrollo."
+    />
+
+    <div class="offerings-grid">
+      {offerings.map((item) => (
+        <article class="offering-card">
+          <span class="offering-card__number">{item.number}</span>
+          <h2>{item.title}</h2>
+          <p>{item.description}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section class="service-process section">
+    <SectionHeading
+      eyebrow="METODOLOGÍA"
+      title="Cómo lo diseñamos."
+      description="Decisiones visuales respaldadas por claridad y facilidad de uso."
+    />
+
+    <div class="process-grid">
+      {processSteps.map((item) => (
+        <article class="process-card">
+          <span class="process-card__step">{item.step}</span>
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- ESCENARIOS -->
+  <section class="service-examples section">
+    <SectionHeading
+      eyebrow="ESCENARIOS"
+      title="Cuándo te aporta más valor."
+      description="Momentos clave donde una buena base de UI/UX ahorra tiempo y retrabajo."
+    />
+
+    <div class="examples-grid">
+      {useCases.map((item) => (
+        <article class="example-card">
+          <h3>{item.title}</h3>
+          <p>{item.summary}</p>
+          <a href="/contacto">Evaluar proyecto →</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <CallToAction />
+</BaseLayout>
+
+<style>
+  .section {
+    padding: 90px max(var(--space-6), calc((100% - 1200px) / 2));
+  }
+
+  .section-eyebrow {
+    color: var(--color-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  /* HERO */
+  .service-hero {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .service-hero__content {
+    max-width: 780px;
+  }
+
+  .service-hero h1 {
+    margin-block: var(--space-4);
+    color: var(--color-text);
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+  }
+
+  .service-hero h1 span {
+    color: var(--color-secondary);
+  }
+
+  .service-hero p {
+    max-width: 620px;
+    color: var(--color-text);
+    opacity: 0.85;
+    line-height: 1.8;
+  }
+
+  .service-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-3) var(--space-6);
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform var(--transition-normal);
+  }
+
+  .btn-primary {
+    background: #55c5c0;
+    color: #101820;
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    background: var(--color-background);
+  }
+
+  .btn-primary:hover,
+  .btn-secondary:hover {
+    transform: translateY(-2px);
+  }
+
+  /* ALCANCE */
+  .service-offerings {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    background: var(--color-background);
+  }
+
+  .offerings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .offering-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+
+  .offering-card__number {
+    color: var(--color-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+  }
+
+  .offering-card h2 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: var(--font-size-xl);
+  }
+
+  .offering-card p {
+    margin: 0;
+    color: var(--color-text);
+    opacity: 0.85;
+    line-height: 1.7;
+  }
+
+  /* PROCESO */
+  .service-process {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    background: var(--color-surface);
+    border-block: 1px solid var(--color-border);
+  }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .process-card {
+    padding: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-background);
+  }
+
+  .process-card__step {
+    color: var(--color-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+  }
+
+  .process-card h3 {
+    margin: var(--space-3) 0 var(--space-2);
+    color: var(--color-text);
+  }
+
+  .process-card p {
+    margin: 0;
+    color: var(--color-text);
+    opacity: 0.85;
+    line-height: 1.6;
+  }
+
+  /* ESCENARIOS */
+  .service-examples {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    background: var(--color-background);
+  }
+
+  .examples-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .example-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+
+  .example-card h3 {
+    margin: 0;
+    color: var(--color-text);
+  }
+
+  .example-card p {
+    margin: 0;
+    color: var(--color-text);
+    opacity: 0.85;
+    line-height: 1.7;
+  }
+
+  .example-card a {
+    margin-top: auto;
+    color: var(--color-secondary);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .example-card a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 960px) {
+    .process-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 768px) {
+    .section {
+      padding-block: 65px;
+    }
+
+    .offerings-grid,
+    .process-grid,
+    .examples-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

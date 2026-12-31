@@ -1,0 +1,299 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "../components/sectionHeading.astro";
+import CallToAction from "../components/callToAction.astro";
+
+const projects = [
+  {
+    name: "Café Aurora",
+    category: "Desarrollo web",
+    year: "2026",
+    description:
+      "Sitio web para una cafetería de especialidad, diseñado para transmitir su identidad, presentar su menú y ofrecer una experiencia digital cálida y atractiva.",
+    highlights: [
+      "Diseño editorial con jerarquía tipográfica clara",
+      "Sección de menú y presentación de marca",
+      "Optimización de carga y adaptación móvil"
+    ],
+    technologies: ["Astro", "TypeScript", "CSS"],
+    image: "/images/projects/cafe-aurora.webp",
+    href: "https://cafe-aurora-msd.netlify.app/"
+  },
+  {
+    name: "Florería Azahar",
+    category: "Desarrollo web",
+    year: "2026",
+    description:
+      "Experiencia digital para un estudio floral, enfocada en destacar sus composiciones mediante una presentación visual elegante, limpia e intuitiva.",
+    highlights: [
+      "Fotografía protagonista con encuadre orgánico",
+      "Llamados a la acción claros para pedidos y arreglos",
+      "Navegación ligera y adaptable a cualquier pantalla"
+    ],
+    technologies: ["Astro", "TypeScript", "CSS"],
+    image: "/images/projects/floreria-azahar.webp",
+    href: "https://floreria-azahar-msd.netlify.app/"
+  }
+];
+---
+
+<BaseLayout
+  title="Proyectos | Master Soft Design"
+  description="Explora los proyectos web y soluciones digitales desarrolladas por Master Soft Design."
+>
+  <!-- HERO -->
+  <section class="projects-hero section">
+    <div class="projects-hero__content">
+      <span class="section-eyebrow">PROYECTOS</span>
+      <h1>
+        Ideas que <span>toman forma.</span>
+      </h1>
+      <p>
+        Una selección de experiencias web y soluciones digitales construidas con
+        foco en diseño, rendimiento y claridad para cada marca.
+      </p>
+    </div>
+  </section>
+
+  <!-- LISTADO DE PROYECTOS -->
+  <section class="projects-list section">
+    <SectionHeading
+      eyebrow="PORTAFOLIO"
+      title="Trabajo reciente."
+      description="Cada proyecto responde a una identidad y un objetivo concreto."
+    />
+
+    <div class="projects-list__grid">
+      {projects.map((project) => (
+        <article class="project-item">
+          <div class="project-item__image">
+            <img
+              src={project.image}
+              alt={`Vista previa de ${project.name}`}
+              loading="lazy"
+            />
+          </div>
+
+          <div class="project-item__content">
+            <div class="project-item__meta">
+              <span class="project-item__category">{project.category}</span>
+              <span class="project-item__year">{project.year}</span>
+            </div>
+
+            <h2>{project.name}</h2>
+
+            <p class="project-item__description">{project.description}</p>
+
+            <ul class="project-item__highlights">
+              {project.highlights.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+
+            <div class="project-item__technologies">
+              {project.technologies.map((tech) => (
+                <span>{tech}</span>
+              ))}
+            </div>
+
+            <a
+              href={project.href}
+              class="project-item__link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Visitar sitio →
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <CallToAction />
+</BaseLayout>
+
+<style>
+  .section {
+    padding: 90px max(var(--space-6), calc((100% - 1200px) / 2));
+  }
+
+  .section-eyebrow {
+    color: var(--color-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  /* HERO */
+  .projects-hero {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .projects-hero__content {
+    max-width: 760px;
+  }
+
+  .projects-hero h1 {
+    margin-block: var(--space-4);
+    color: var(--color-text);
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+  }
+
+  .projects-hero h1 span {
+    color: var(--color-secondary);
+  }
+
+  .projects-hero p {
+    max-width: 600px;
+    color: var(--color-text);
+    opacity: 0.85;
+    line-height: 1.8;
+  }
+
+  /* LISTADO */
+  .projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    background: var(--color-background);
+  }
+
+  .projects-list__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .project-item {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    transition:
+      border-color var(--transition-normal),
+      transform var(--transition-normal);
+  }
+
+  .project-item:hover {
+    border-color: var(--color-secondary);
+    transform: translateY(-3px);
+  }
+
+  .project-item__image {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--color-background);
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .project-item__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+  }
+
+  .project-item:hover .project-item__image img {
+    transform: scale(1.02);
+  }
+
+  .project-item__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    height: 100%;
+    padding: var(--space-6);
+  }
+
+  .project-item__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: var(--space-2);
+  }
+
+  .project-item__category {
+    color: var(--color-secondary);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .project-item__year {
+    color: var(--color-text);
+    opacity: 0.65;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .project-item h2 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: var(--font-size-2xl);
+  }
+
+  .project-item__description {
+    margin: 0;
+    color: var(--color-text);
+    opacity: 0.85;
+    line-height: 1.7;
+  }
+
+  .project-item__highlights {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    color: var(--color-text);
+    opacity: 0.85;
+    line-height: 1.6;
+  }
+
+  .project-item__technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .project-item__technologies span {
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    font-size: 0.8rem;
+  }
+
+  .project-item__link {
+    margin-top: auto;
+    color: var(--color-secondary);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .project-item__link:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 768px) {
+    .section {
+      padding-block: 65px;
+    }
+
+    .projects-list__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

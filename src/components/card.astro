@@ -6,6 +6,7 @@ interface Props {
 }
 
 const { title, description, href } = Astro.props;
+const hasSlot = Astro.slots.has("default");
 ---
 
 <article class="card">
@@ -13,9 +14,11 @@ const { title, description, href } = Astro.props;
 
   <p class="card__description">{description}</p>
 
-  <div class="card__content">
-    <slot />
-  </div>
+  {hasSlot && (
+    <div class="card__content">
+      <slot />
+    </div>
+  )}
 
   {href && (
     <a class="card__link" href={href}>

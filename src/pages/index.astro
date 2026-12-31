@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Button from "../components/button.astro";
 import SectionHeading from "../components/sectionHeading.astro";
 import Card from "../components/card.astro";
 import Philosophy from "../components/philosophy.astro";
@@ -16,7 +15,7 @@ import FeaturedProjects from "../components/featuredProjects.astro";
   description="Creamos soluciones digitales que evolucionan junto a las personas y los negocios."
 >
 
-<HeroVisual/>
+  <HeroVisual />
 
   <!-- SERVICIOS -->
   <section class="services">
@@ -25,34 +24,34 @@ import FeaturedProjects from "../components/featuredProjects.astro";
       title="Transformamos ideas en soluciones digitales."
       description="Combinamos creatividad, diseño y desarrollo para crear productos y experiencias digitales."
     />
-  
+
     <div class="services-grid">
       <Card
         title="Desarrollo web"
         description="Creamos experiencias digitales adaptables a las necesidades de cada proyecto."
         href="/services/web"
       />
-  
+
       <Card
         title="Desarrollo de software"
         description="Diseñamos soluciones digitales que responden a problemas reales."
         href="/services/software"
       />
-  
+
       <Card
         title="Diseño UI/UX"
         description="Diseñamos interfaces intuitivas centradas en las necesidades de las personas."
+        href="/services/ui-ux"
       />
-  
+
       <Card
         title="Adaptabilidad y longevidad"
-        description="Creamos soluciones digitales capaces de evolucionar."
-      >
-        <span>Principios de MSD</span>
-        <p>Diseñamos pensando en el futuro.</p>
-      </Card>
+        description="Creamos soluciones digitales capaces de evolucionar y mantenerse vigentes."
+        href="/services/adaptabilidad"
+      />
     </div>
   </section>
+
   <Philosophy />
   <Adaptability />
   <Process />
@@ -61,8 +60,6 @@ import FeaturedProjects from "../components/featuredProjects.astro";
 </BaseLayout>
 
 <style>
-  /* SERVICES */
-
   .services {
     display: flex;
     flex-direction: column;
